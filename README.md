@@ -8,7 +8,7 @@ Configuration/Setup Procedure:
    - Connectivity->SPI1 - Mode: Full-Duplex Master, Hardware NSS Signal: Disable, Prescalar: 256, CPOL: Low, CPHA: 1 Edge, NSS Signal Type: Software
 2) FatFs Initialization
    - Middleware->FatFs - Select User-Defined
-3) Replace generated diskio.c with repo version
+3) Replace generated user_diskio.c with repo version
    - At this point, the FatFs middleware will be generated. Navigate to FATFS->Target->user_diskio.c.
    - IMPORTANT: Do not copy the entire repo version into the file; 1) this code was developed on a F103RB and 2) careful consideration must be taken to ensure future code generation does not overwrite this file.
    - Include "SD.h". This will be implemented in the next step.
