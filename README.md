@@ -11,7 +11,7 @@ Configuration/Setup Procedure:
 3) Replace generated user_diskio.c with repo version
    - At this point, the FatFs middleware will be generated. Navigate to FATFS->Target->user_diskio.c.
    - IMPORTANT: Do not copy the entire repo version into the file; 1) this code was developed on a F103RB and 2) careful consideration must be taken to ensure future code generation does not overwrite this file.
-   - Include "SD.h". This will be implemented in the next step.
+   - Add includes.
    - For USER_initialize, USER_status, USER_read, USER_write, and USER_ioctl, copy and paste the repo's user_diskio.c code in the respective /* USER CODE BEGIN ... */ /* USER CODE END ... */ sections.
 4) SD.c and SD.h creation
    - These files provide the necessary helper functions for user_diskio.c.
