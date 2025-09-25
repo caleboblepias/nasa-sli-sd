@@ -38,6 +38,11 @@ Diskio_drvTypeDef MMC_Driver = {
 #endif
 };
 
+static void set_spi_prescaler(uint32_t prescaler) {
+    hspi1.Init.BaudRatePrescaler = prescaler;
+    HAL_SPI_Init(&hspi1);
+}
+
 
 // low level helpers
 
@@ -116,6 +121,8 @@ DSTATUS disk_initialize(BYTE pdrv) {
 	SD_LOG("disk_initialize pdrv=%d", pdrv);
     if (pdrv) return STA_NOINIT;
 
+    set_spi_prescaler(SPI_BAUDRATEPRESCALER_256);
+
     DESELECT();
     for (int i = 0; i < 10; i++) xchg_spi(0xFF);
 
@@ -140,6 +147,12 @@ DSTATUS disk_initialize(BYTE pdrv) {
     CardType = ty;
     Stat = ty ? 0 : STA_NOINIT;
     DESELECT();
+
+    if (Stat == 0) {
+		set_spi_prescaler(SPI_BAUDRATEPRESCALER_4);  // ~21 MHz
+		SD_LOG("Switched SPI to high-speed");
+	}
+
     SD_LOG("disk_initialize done, status=%d", Stat);
     return Stat;
 }
