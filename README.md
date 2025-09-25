@@ -1,5 +1,11 @@
 # sd
-Implements the required hardware and software for the adafruit MicroSD card breakout board+ (PN: 254) with the STM32F446RE board.
+Implements the required hardware and software for the adafruit MicroSD card breakout board+ (PN: 254) with the STM32F446RE board. The basic components of this system are as follows:
+1) Hardware (5V, SCK, MISO, MOSI, and CS pins)
+2) SPI driver (leverages HAL)
+3) Disk I/O driver (mmc_diskio.c; actions like disk_initialize, disk_read, disk_write, etc.)
+4) FatFs middleware (file system layer; f_mount, f_open, f_read, f_write, etc.)
+5) Logger layer (implements buffer system, abstracts RW calls)
+6) Application level (main.c implementation)
 
 Configuration/Setup Procedure:
 
@@ -19,3 +25,5 @@ Configuration/Setup Procedure:
    - Include "logger.h", <stdio.h>, and <string.h>.
    - Create FATFS object fs in USER CODE 0.
    - Follow the example main.c mount -> init -> close -> dismount procedure. logger_close and f_mount(NULL, "", 1) should be called at the very end. f_sync is called with each buffer flush to avoid lost data during a power failure.
+  
+NOTE: The program is designed to handle 16GB microSD cards, accomodations can be made for adaptability to different card sizes if necessary
