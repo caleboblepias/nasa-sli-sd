@@ -8,18 +8,13 @@ Configuration/Setup Procedure:
    - Connectivity->SPI1 - Mode: Full-Duplex Master, Hardware NSS Signal: Disable, Prescalar: 256, CPOL: Low, CPHA: 1 Edge, NSS Signal Type: Software
 2) FatFs Initialization
    - Middleware->FatFs - Select User-Defined
-3) Replace generated user_diskio.c with repo version
-   - At this point, the FatFs middleware will be generated. Navigate to FATFS->Target->user_diskio.c.
-   - IMPORTANT: Do not copy the entire repo version of user_diskio.c into the file; 1) this code was developed on a F103RB and 2) careful consideration must be taken to ensure future code generation does not overwrite this file.
-   - Add includes according to repo version.
-   - For USER_initialize, USER_status, USER_read, USER_write, and USER_ioctl, copy and paste the repo's user_diskio.c code in the respective /* USER CODE BEGIN ... */ /* USER CODE END ... */ sections.
-4) SD.c and SD.h creation
-   - These files provide the necessary helper functions for user_diskio.c.
-   - Add SD.c to Core->Src and SD.h to Core->Inc.
-5) logger.c and logger.h creation
+3) Replace generated user_diskio.c layer with repo version
+   - At this point, the FatFs middleware will be generated. Navigate to Middlewares->Third Party->FatFs->src->diskio.c->Properties. Select "Exclude resource from build" and Apply and Close.
+   - Add mmc_diskio.c to Core->Src. This is now the low-level binding for FatFs.
+4) logger.c and logger.h creation
    - These files are used for implementation into user code.
    - Add logger.c to Core->Src and logger.h to Core->Inc.
-6) main.c implementation
+5) main.c implementation
    - Look at example main.c for reference.
    - Include "logger.h", <stdio.h>, and <string.h>.
    - Create FATFS object fs in USER CODE 0.
