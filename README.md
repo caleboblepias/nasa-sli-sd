@@ -15,7 +15,7 @@ Configuration/Setup Procedure:
 2) FatFs Initialization
    - Middleware->FatFs - Select User-Defined
 3) Replace generated user_diskio.c layer with repo version
-   - At this point, the FatFs middleware will be generated. Navigate to Middlewares->Third Party->FatFs->src->diskio.c->Properties. Select "Exclude resource from build" and Apply and Close.
+   - At this point, the FatFs middleware will be generated. Navigate to Middlewares->Third Party->FatFs->src->diskio.c->Properties->C/C++ Build. Select "Exclude resource from build" and Apply and Close.
    - Add mmc_diskio.c to Core->Src. This is now the low-level binding for FatFs.
 4) logger.c and logger.h creation
    - These files are used for implementation into user code.
